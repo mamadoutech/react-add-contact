@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/Domain/Domain.csproj" Id="8401a52b-6ad2-4230-8771-03e68c3549ba" />
+    <Project Path="backend/Application/Application.csproj" Id="0f8eeddd-805f-4d50-9b13-aeddd56e40e5" />
+    <Project Path="backend/Infrastructure/Infrastructure.csproj" Id="dd9c0d74-1c1c-4821-b62e-c0a4e7254f03" />
+    <Project Path="backend/CarnetAdresse/CarnetAdresse.csproj" />
+  </Folder>
+  <Folder Name="/frontend/">
+    <Project Path="frontend/react-add-contact.esproj" Type="54A90642-561A-4BB1-A94E-469ADEE60C69" />
+  </Folder>
+</Solution>

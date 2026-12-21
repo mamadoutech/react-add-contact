@@ -1,52 +1,94 @@
-# Carnet — React frontend
+# Carnet d'adresses — front React + API ASP.NET Core
 
-A French-language React and Vite interface for the CarnetAdresse contacts API.
-It supports listing and searching contacts, opening a contact's detail view,
-creating contacts, editing contact details, and deleting contacts.
+Application de carnet d'adresses : chaque utilisateur crée un compte, se connecte (JWT) et gère
+**ses propres** contacts. Le front et le back sont dans ce même dépôt.
 
-## Run locally
-
-Start the API in one terminal from the backend repository:
-
-```bash
-cd /Users/Apple/Downloads/DITI2026
-dotnet run --project CarnetAdresse/CarnetAdresse.csproj --launch-profile http
+```
+.
+├── CarnetAdresse.slnx        Solution Visual Studio (à ouvrir)
+├── CarnetAdresse.slnLaunch   Profil « API + Front React » (lance les deux d'un coup)
+├── backend/                  API ASP.NET Core .NET 10 (architecture en oignon)
+│   ├── Domain/               Entités, exceptions, interfaces des dépôts
+│   ├── Application/          Règles métier, DTO, AutoMapper
+│   ├── Infrastructure/       EF Core + PostgreSQL, dépôts, migrations
+│   └── CarnetAdresse/        Contrôleurs, JWT, Identity, CORS  ← projet à lancer
+├── frontend/                 React 19 + TypeScript + Vite
+└── docs/                     Cours et présentation du projet (PDF)
 ```
 
-The API uses the PostgreSQL connection configured by the backend application.
-Make sure that database is running and available.
+## 1. Prérequis
 
-In another terminal, start the frontend:
+| Outil | Version |
+|---|---|
+| Visual Studio | **2026** avec la charge « Développement web et ASP.NET » (VS 2022 ne gère pas .NET 10) |
+| SDK .NET | 10 |
+| Node.js | 20 ou plus |
+| PostgreSQL | 16 ou plus, démarré sur le port 5432 |
+| dotnet-ef | `dotnet tool install -g dotnet-ef` |
 
-```bash
-cd /Users/Apple/Downloads/carnet-adresse-frontend
-npm install
-npm run dev
+## 2. Première installation (une fois par machine)
+
+Toutes les commandes se lancent depuis la racine du dépôt.
+
+**a. Mot de passe PostgreSQL.** Chacun met le sien dans les *user secrets* (hors du dépôt, jamais
+commité) :
+
+```powershell
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=CarnetAdresseDb;Username=postgres;Password=VOTRE_MOT_DE_PASSE" --project backend/CarnetAdresse
 ```
 
-Open the local URL printed by Vite (by default, `http://localhost:5173`).
-Vite forwards `/api` requests to `http://localhost:5164`, the backend's HTTP
-launch profile. To use a different backend address, set
-`VITE_API_PROXY_TARGET` in a `.env.local` file, for example:
+**b. Créer la base** (deux contextes : les contacts, puis les comptes Identity) :
 
-```dotenv
-VITE_API_PROXY_TARGET=http://localhost:6000
+```powershell
+dotnet ef database update --project backend/Infrastructure --startup-project backend/CarnetAdresse --context AppDbContext
 ```
 
-## API requests used
-
-The app calls the complete contacts API:
-
-- `GET /api/contacts` — load the directory
-- `GET /api/contacts/{id}` — load an individual contact
-- `POST /api/contacts` — create a contact
-- `PUT /api/contacts/{id}` — update a contact
-- `DELETE /api/contacts/{id}` — remove a contact
-
-The backend currently has no login or registration endpoints.
-
-## Build
-
-```bash
-npm run build
+```powershell
+dotnet ef database update --project backend/CarnetAdresse --startup-project backend/CarnetAdresse --context ApplicationDbContext
 ```
+
+**c. Dépendances du front** (Visual Studio le fait aussi tout seul au premier chargement) :
+
+```powershell
+npm --prefix frontend install
+```
+
+## 3. Lancer
+
+### Avec Visual Studio 2026
+
+1. Ouvrir **`CarnetAdresse.slnx`**.
+2. Dans la barre d'outils, choisir le profil **« API + Front React »**, puis **F5**.
+3. Le front s'ouvre sur http://localhost:5173 (l'API tourne sur http://localhost:5164).
+4. Créer un compte dans l'onglet « Créer un compte ».
+
+### Sans Visual Studio (deux terminaux)
+
+```powershell
+dotnet run --project backend/CarnetAdresse --launch-profile http
+```
+
+```powershell
+npm --prefix frontend run dev
+```
+
+Swagger (tester l'API seule) : http://localhost:5164/swagger
+
+## 4. En cas de problème
+
+| Symptôme | Cause probable | Solution |
+|---|---|---|
+| « Impossible de joindre l'API » | API arrêtée ou PostgreSQL arrêté | Lancer l'API, démarrer le service PostgreSQL |
+| `password authentication failed` | Mauvais mot de passe PostgreSQL | Refaire l'étape 2a |
+| `relation "Contacts" does not exist` | Base non créée | Refaire l'étape 2b |
+| Port 5173 déjà utilisé | Un autre `npm run dev` tourne | Fermer l'autre terminal |
+
+## 5. Documentation
+
+- [backend/README.md](backend/README.md) : architecture, sécurité JWT, règles métier, corrections.
+- [frontend/README.md](frontend/README.md) : organisation du code React, flux de connexion.
+- [docs/](docs/) : cours complet sur le projet (PDF).
+
+> Les valeurs de `backend/CarnetAdresse/appsettings.json` (mot de passe par défaut, clé JWT)
+> servent uniquement au développement local. En production, elles doivent être remplacées par
+> des secrets.

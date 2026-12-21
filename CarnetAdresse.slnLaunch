@@ -1,0 +1,16 @@
+[
+  {
+    "Name": "API + Front React",
+    "Projects": [
+      {
+        "Path": "backend\\CarnetAdresse\\CarnetAdresse.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "frontend\\react-add-contact.esproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

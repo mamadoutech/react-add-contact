@@ -5,6 +5,7 @@ import {
   Check,
   ContactRound,
   LoaderCircle,
+  LogOut,
   Mail,
   MapPin,
   Pencil,
@@ -17,6 +18,7 @@ import {
   X,
 } from 'lucide-react'
 import { contactsApi } from './api'
+import { useAuth } from './auth/authContext'
 import { ContactForm } from './ContactForm'
 import type { Contact, ContactPayload } from './types'
 import './App.css'
@@ -38,6 +40,8 @@ function initials(name: string) {
 }
 
 function App() {
+  const { user, logout } = useAuth()
+  const [loggingOut, setLoggingOut] = useState(false)
   const [contacts, setContacts] = useState<Contact[]>([])
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState<string | null>(null)
@@ -218,9 +222,22 @@ function App() {
           </span>
           <span className="brand-name">carnet<span>.</span></span>
         </a>
-        <div className="topbar-note">
-          <span className="status-dot" />
-          Votre espace contacts
+        <div className="user-menu">
+          <span className="user-chip" title="Utilisateur connecté">
+            <span className="user-avatar" aria-hidden="true">{initials(user?.username ?? '')}</span>
+            <span className="user-chip-name">{user?.username}</span>
+          </span>
+          <button
+            className="button button-quiet"
+            disabled={loggingOut}
+            onClick={() => {
+              setLoggingOut(true)
+              void logout()
+            }}
+          >
+            <LogOut aria-hidden="true" size={15} />
+            Se déconnecter
+          </button>
         </div>
       </header>
 

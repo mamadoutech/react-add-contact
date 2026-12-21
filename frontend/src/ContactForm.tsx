@@ -47,7 +47,7 @@ export function ContactForm({
           <input
             autoFocus
             autoComplete="name"
-            maxLength={120}
+            maxLength={160}
             name="nomPrenom"
             onChange={(event) => updateField('nomPrenom', event.target.value)}
             placeholder="Ex. Camille Martin"
@@ -63,7 +63,7 @@ export function ContactForm({
           <Mail aria-hidden="true" size={17} />
           <input
             autoComplete="email"
-            maxLength={254}
+            maxLength={80}
             name="email"
             onChange={(event) => updateField('email', event.target.value)}
             placeholder="camille@exemple.fr"
@@ -81,7 +81,7 @@ export function ContactForm({
             <Phone aria-hidden="true" size={17} />
             <input
               autoComplete="tel"
-              maxLength={32}
+              maxLength={20}
               name="telephone"
               onChange={(event) => updateField('telephone', event.target.value)}
               placeholder="+33 6 12 34 56 78"

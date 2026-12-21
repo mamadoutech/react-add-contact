@@ -1,0 +1,14 @@
+<!--
+  Projet JavaScript/TypeScript pour Visual Studio (SDK officiel Microsoft).
+  Il permet d'ouvrir le front React dans la même solution que l'API :
+  - au chargement, Visual Studio installe les dépendances (npm install) ;
+  - au démarrage (F5), il lance « npm run dev » puis ouvre le navigateur (.vscode/launch.json).
+-->
+<Project Sdk="Microsoft.VisualStudio.JavaScript.Sdk/1.0.6887863">
+  <PropertyGroup>
+    <StartupCommand>npm run dev</StartupCommand>
+    <!-- La compilation de la solution ne lance pas « npm run build » (inutile en développement) -->
+    <ShouldRunBuildScript>false</ShouldRunBuildScript>
+    <BuildOutputFolder>$(MSBuildProjectDirectory)\dist</BuildOutputFolder>
+  </PropertyGroup>
+</Project>

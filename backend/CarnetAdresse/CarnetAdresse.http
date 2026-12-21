@@ -1,0 +1,6 @@
+@CarnetAdresse_HostAddress = http://localhost:5164
+
+GET {{CarnetAdresse_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
